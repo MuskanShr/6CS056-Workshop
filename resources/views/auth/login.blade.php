@@ -1,33 +1,48 @@
 
-<x-layouts.app title="Login">
+<x-layouts.app>
     <h1>Login</h1>
 
+    @if (session('success'))
+        <p>{{ session('success') }}</p>
+    @endif
+
     @if ($errors->any())
-        <div class="alert alert-danger">
+        <div>
             @foreach ($errors->all() as $error)
                 <p>{{ $error }}</p>
             @endforeach
         </div>
     @endif
 
-    <form method="POST" action="{{ route('login') }}">
+    <form action="{{ route('login') }}" method="POST">
         @csrf
 
         <div>
-            <label>Email</label>
-            <input type="email" name="email"
-                   value="{{ old('email') }}" required>
+            <label for="email">Email</label>
+            <input
+                type="email"
+                name="email"
+                id="email"
+                value="{{ old('email') }}"
+                required
+            >
         </div>
 
         <div>
-            <label>Password</label>
-            <input type="password" name="password" required>
+            <label for="password">Password</label>
+            <input
+                type="password"
+                name="password"
+                id="password"
+                required
+            >
         </div>
 
         <button type="submit">Login</button>
     </form>
 
-    <p>Don't have an account?
-        <a href="{{ route('register') }}">Register</a>
+    <p>
+        Don't have an account?
+        <a href="{{ route('register') }}">Register here</a>
     </p>
 </x-layouts.app>

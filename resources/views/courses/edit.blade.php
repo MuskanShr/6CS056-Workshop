@@ -10,7 +10,7 @@
         @csrf
         @method('PUT')
 
-        @include('course._form')
+        @include('courses._form')
 
         <button type="submit" class="btn">Update Course</button>
 

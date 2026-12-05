@@ -1,8 +1,18 @@
-@props(['action'])
 
-<form action="{{ $action }}" method="POST" class="inline-form"
-onsubmit="return confirm('Are you sure you want to delete this record?')">
-@csrf
-@method('DELETE')
-<button type="submit" class="btn">Delete</button>
-</form>
+@props(['name', 'label' => null, 'value' => ''])
+
+<div>
+    @if ($label)
+        <label for="{{ $name }}">{{ $label }}</label>
+    @endif
+
+    <textarea
+        name="{{ $name }}"
+        id="{{ $name }}"
+        rows="4"
+    >{{ old($name, $value) }}</textarea>
+
+    @error($name)
+        <p>{{ $message }}</p>
+    @enderror
+</div>

@@ -22,7 +22,7 @@
                     <td>{{ $student->name }}</td>
                     <td>{{ $student->email }}</td>
                     <td>{{ $student->phone }}</td>
-                    <td>{{ $student->date_of_birth->format('d M Y') }}</td>
+                    <td>{{ $student->date_of_birth?->format('d M Y') ?? 'N/A' }}</td>
                     <td class="text-end">
                         <a href="{{ route('students.show', $student) }}" class="btn btn-sm btn-info">View</a>
                         <a href="{{ route('students.edit', $student) }}" class="btn btn-sm btn-warning">Edit</a>

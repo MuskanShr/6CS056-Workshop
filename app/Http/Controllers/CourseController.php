@@ -25,7 +25,7 @@ class CourseController extends Controller
         ? Course::latest()->get()
         : $request->user()->courses()->latest()->get();
 
-    return view('course.list', compact('courses'));
+    return view('courses.list', compact('courses'));
 }
 
     public function create()
