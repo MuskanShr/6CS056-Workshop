@@ -8,90 +8,113 @@ use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
-    // Display all students
-    public function index()
-    {
-        return view('students.index', [
-            'students' => Student::latest()->paginate(10),
-        ]);
-    }
-
-    // Show create student form
-    public function create()
-    {
-        return view('students.create', [
-            'student' => new Student(),
-        ]);
-    }
-
-    // Save new student
-    public function store(Request $request)
-    {
-        $student = Student::create(
-            $request->validate($this->rules())
-        );
-
-        return redirect()
-            ->route('students.index')
-            ->with('success', 'Student created successfully!');
-    }
-
-    // Display one student
-    public function show(Student $student)
-    {
-        return view('students.show', [
-            'student' => $student,
-        ]);
-    }
-
-    // Show edit student form
-    public function edit(Student $student)
-    {
-        return view('students.edit', [
-            'student' => $student,
-        ]);
-    }
-
-    // Update student
-    public function update(Request $request, Student $student)
-    {
-        $validated = $request->validate(
-            $this->rules($student)
-        );
-
-        $student->update($validated);
-
-        return redirect()
-            ->route('students.show', $student)
-            ->with('success', 'Student updated successfully!');
-    }
-
-    // Delete student
-    public function destroy(Student $student)
-    {
-        $student->delete();
-
-        return redirect()
-            ->route('students.index')
-            ->with('success', 'Student deleted successfully!');
-    }
-
-    // Validation rules
-    private function rules(?Student $student = null): array
+    private function rules(?int $id = null): array
     {
         return [
             'name' => 'required|string|max:255',
-
             'email' => [
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('students')->ignore($student?->id),
+                Rule::unique('students', 'email')->ignore($id),
             ],
-
             'phone' => 'required|string|max:20',
-            'address' => 'nullable|string|max:500',
-            'date_of_birth' => 'nullable|date',
+            'address' => 'required|string|max:500',
+            'date_of_birth' => 'required|date|before:today',
         ];
+    }
+
+    // Return only the Blade view.
+    public function index()
+    {
+        return view('students.index');
+    }
+
+    // Workshop 5: Student search and pagination.
+    public function data(Request $request)
+    {
+        $request->validate([
+            'search' => 'nullable|string|max:255',
+            'page' => 'nullable|integer|min:1',
+        ]);
+
+        $search = trim($request->input('search') ?? '');
+        $page = (int) $request->input('page', 1);
+        $perPage = 10;
+
+        $query = Student::query();
+
+        if ($search !== '') {
+            $query->where(function ($query) use ($search) {
+                $query->where('name', 'like', '%' . $search . '%')
+                      ->orWhere('email', 'like', '%' . $search . '%')
+                      ->orWhere('phone', 'like', '%' . $search . '%');
+            });
+        }
+
+        $total = $query->count();
+
+        $lastPage = max(1, (int) ceil($total / $perPage));
+
+        $page = min($page, $lastPage);
+
+        $students = $query
+            ->latest()
+            ->orderByDesc('id')
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get();
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+            'total' => $total,
+        ]);
+    }
+
+    public function create()
+    {
+        return view('students.create');
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate($this->rules());
+
+        Student::create($data);
+
+        return redirect()->route('students.index')
+            ->with('success', 'Student created successfully.');
+    }
+
+    public function show(Student $student)
+    {
+        return view('students.show', compact('student'));
+    }
+
+    public function edit(Student $student)
+    {
+        return view('students.edit', compact('student'));
+    }
+
+    public function update(Request $request, Student $student)
+    {
+        $data = $request->validate(
+            $this->rules($student->id)
+        );
+
+        $student->update($data);
+
+        return redirect()->route('students.index')
+            ->with('success', 'Student updated successfully.');
+    }
+
+    public function destroy(Student $student)
+    {
+        $student->delete();
+
+        return redirect()->route('students.index')
+            ->with('success', 'Student deleted successfully.');
     }
 }
