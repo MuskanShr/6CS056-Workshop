@@ -3,45 +3,49 @@
 
 @section('content')
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Students</h1>
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <h1 class="text-2xl font-bold text-gray-800">Students</h1>
 
-    <a href="{{ route('students.create') }}" class="btn btn-primary">
+    <a href="{{ route('students.create') }}"
+       class="rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white hover:bg-blue-700">
         + Add Student
     </a>
 </div>
 
-<div class="mb-3">
-    <label for="student-search" class="form-label">
+<div class="mb-6">
+    <label for="student-search" class="mb-2 block text-sm font-medium text-gray-700">
         Search Students
     </label>
 
     <input
         type="search"
         id="student-search"
-        class="form-control"
         placeholder="Search students..."
+        class="w-full rounded-lg border border-gray-300 px-4 py-2.5 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:max-w-md"
     >
 </div>
 
-<div id="student-error" class="alert alert-danger" hidden></div>
+<div id="student-error"
+     class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-700"
+     hidden>
+</div>
 
-<div class="table-responsive">
-    <table class="table table-striped align-middle">
-        <thead>
+<div class="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+    <table class="w-full text-left text-sm">
+        <thead class="bg-gray-100 text-xs uppercase text-gray-600">
             <tr>
-                <th>#</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Date of birth</th>
-                <th class="text-end">Actions</th>
+                <th class="px-4 py-3">#</th>
+                <th class="px-4 py-3">Name</th>
+                <th class="px-4 py-3">Email</th>
+                <th class="px-4 py-3">Phone</th>
+                <th class="px-4 py-3">Date of birth</th>
+                <th class="px-4 py-3 text-right">Actions</th>
             </tr>
         </thead>
 
-        <tbody id="student-table-body">
+        <tbody id="student-table-body" class="divide-y divide-gray-200 text-gray-700">
             <tr>
-                <td colspan="6" class="text-center">
+                <td colspan="6" class="px-4 py-8 text-center text-gray-500">
                     Loading students...
                 </td>
             </tr>
@@ -50,23 +54,25 @@
 </div>
 
 <div id="student-pagination"
-     class="d-flex justify-content-between align-items-center mt-3">
+     class="mt-5 flex flex-wrap items-center justify-between gap-4">
 
     <button
         type="button"
         id="student-previous"
-        class="btn btn-outline-primary"
+        class="rounded-lg border border-blue-600 px-4 py-2 font-medium text-blue-600 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-40"
         disabled
     >
         Previous
     </button>
 
-    <span id="student-page">Page 1</span>
+    <span id="student-page" class="text-sm font-medium text-gray-600">
+        Page 1
+    </span>
 
     <button
         type="button"
         id="student-next"
-        class="btn btn-outline-primary"
+        class="rounded-lg border border-blue-600 px-4 py-2 font-medium text-blue-600 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-40"
         disabled
     >
         Next
@@ -74,7 +80,6 @@
 </div>
 
 <script>
-
     const studentSearch = document.querySelector('#student-search');
     const studentTableBody = document.querySelector('#student-table-body');
     const studentError = document.querySelector('#student-error');
@@ -103,7 +108,7 @@
         if (data.students.length === 0) {
             return `
                 <tr>
-                    <td colspan="6" class="text-center text-muted">
+                    <td colspan="6" class="px-4 py-8 text-center text-gray-500">
                         No students found.
                     </td>
                 </tr>
@@ -117,47 +122,50 @@
             const id = encodeURIComponent(student.id);
 
             rows += `
-                <tr>
-                    <td>${escapeHtml(student.id)}</td>
-                    <td>${escapeHtml(student.name)}</td>
-                    <td>${escapeHtml(student.email)}</td>
-                    <td>${escapeHtml(student.phone)}</td>
-                    <td>
+                <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-3">${escapeHtml(student.id)}</td>
+                    <td class="px-4 py-3 font-medium text-gray-900">${escapeHtml(student.name)}</td>
+                    <td class="px-4 py-3">${escapeHtml(student.email)}</td>
+                    <td class="px-4 py-3">${escapeHtml(student.phone)}</td>
+                    <td class="px-4 py-3">
                         ${escapeHtml(
                             String(student.date_of_birth ?? '').substring(0, 10)
                         )}
                     </td>
 
-                    <td class="text-end">
+                    <td class="px-4 py-3">
+                        <div class="flex flex-wrap justify-end gap-2">
 
-                        <a href="${studentsUrl}/${id}"
-                           class="btn btn-sm btn-info">
-                            View
-                        </a>
+                            <a href="${studentsUrl}/${id}"
+                               class="rounded-md bg-blue-100 px-3 py-1.5 text-xs font-medium text-blue-700 hover:bg-blue-200">
+                                View
+                            </a>
 
-                        <a href="${studentsUrl}/${id}/edit"
-                           class="btn btn-sm btn-warning">
-                            Edit
-                        </a>
+                            <a href="${studentsUrl}/${id}/edit"
+                               class="rounded-md bg-yellow-100 px-3 py-1.5 text-xs font-medium text-yellow-700 hover:bg-yellow-200">
+                                Edit
+                            </a>
 
-                        <form action="${studentsUrl}/${id}"
-                              method="POST"
-                              class="d-inline"
-                              onsubmit="return confirm('Delete this student?');">
+                            <form action="${studentsUrl}/${id}"
+                                  method="POST"
+                                  class="inline"
+                                  onsubmit="return confirm('Delete this student?');">
 
-                            <input type="hidden"
-                                   name="_token"
-                                   value="${csrfToken}">
+                                <input type="hidden"
+                                       name="_token"
+                                       value="${csrfToken}">
 
-                            <input type="hidden"
-                                   name="_method"
-                                   value="DELETE">
+                                <input type="hidden"
+                                       name="_method"
+                                       value="DELETE">
 
-                            <button class="btn btn-sm btn-danger">
-                                Delete
-                            </button>
+                                <button type="submit"
+                                        class="rounded-md bg-red-100 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-200">
+                                    Delete
+                                </button>
 
-                        </form>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             `;

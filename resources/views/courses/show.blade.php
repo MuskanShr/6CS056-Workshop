@@ -3,46 +3,62 @@
 @section('title', $course->name)
 
 @section('content')
-<div class="row justify-content-center">
-    <div class="col-md-8">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h1 class="h3 mb-0">{{ $course->name }}</h1>
+<div class="mx-auto max-w-3xl">
+    <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
-                    <span class="badge {{ $course->is_active ? 'bg-success' : 'bg-secondary' }}">
-                        {{ $course->is_active ? 'Active' : 'Inactive' }}
-                    </span>
-                </div>
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <h1 class="text-2xl font-bold text-gray-800">
+                {{ $course->name }}
+            </h1>
 
-                <dl class="row">
-                    <dt class="col-sm-3">Description</dt>
-                    <dd class="col-sm-9">{{ $course->description }}</dd>
+            <span class="rounded-full px-3 py-1 text-sm font-medium
+                {{ $course->is_active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}">
+                {{ $course->is_active ? 'Active' : 'Inactive' }}
+            </span>
+        </div>
 
-                    <dt class="col-sm-3">Duration</dt>
-                    <dd class="col-sm-9">{{ $course->duration }} weeks</dd>
-
-                    <dt class="col-sm-3">Fee</dt>
-                    <dd class="col-sm-9">Rs. {{ number_format($course->fee, 2) }}</dd>
-
-                    <dt class="col-sm-3">Difficulty</dt>
-                    <dd class="col-sm-9">{{ $course->difficulty }}</dd>
-
-                    <dt class="col-sm-3">Created</dt>
-                    <dd class="col-sm-9">{{ $course->created_at }}</dd>
-
-                    <dt class="col-sm-3">Updated</dt>
-                    <dd class="col-sm-9">{{ $course->updated_at }}</dd>
-                </dl>
-
-                <a href="{{ route('courses.edit', $course) }}" class="btn btn-warning">
-                    Edit
-                </a>
-
-                <a href="{{ route('courses.index') }}" class="btn btn-secondary">
-                    Back
-                </a>
+        <dl class="divide-y divide-gray-200">
+            <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3">
+                <dt class="font-semibold text-gray-600">Description</dt>
+                <dd class="text-gray-800 sm:col-span-2">{{ $course->description }}</dd>
             </div>
+
+            <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3">
+                <dt class="font-semibold text-gray-600">Duration</dt>
+                <dd class="text-gray-800 sm:col-span-2">{{ $course->duration }} weeks</dd>
+            </div>
+
+            <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3">
+                <dt class="font-semibold text-gray-600">Fee</dt>
+                <dd class="text-gray-800 sm:col-span-2">Rs. {{ number_format($course->fee, 2) }}</dd>
+            </div>
+
+            <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3">
+                <dt class="font-semibold text-gray-600">Difficulty</dt>
+                <dd class="text-gray-800 sm:col-span-2">{{ $course->difficulty }}</dd>
+            </div>
+
+            <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3">
+                <dt class="font-semibold text-gray-600">Created</dt>
+                <dd class="text-gray-800 sm:col-span-2">{{ $course->created_at }}</dd>
+            </div>
+
+            <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3">
+                <dt class="font-semibold text-gray-600">Updated</dt>
+                <dd class="text-gray-800 sm:col-span-2">{{ $course->updated_at }}</dd>
+            </div>
+        </dl>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+            <a href="{{ route('courses.edit', $course) }}"
+               class="rounded-lg bg-yellow-500 px-5 py-2.5 font-medium text-white hover:bg-yellow-600">
+                Edit
+            </a>
+
+            <a href="{{ route('courses.index') }}"
+               class="rounded-lg bg-gray-200 px-5 py-2.5 font-medium text-gray-700 hover:bg-gray-300">
+                Back
+            </a>
         </div>
     </div>
 </div>

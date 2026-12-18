@@ -3,43 +3,61 @@
 @section('title', $student->name)
 
 @section('content')
-<div class="row justify-content-center">
-    <div class="col-md-8">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
-                <h1 class="h3 mb-4">{{ $student->name }}</h1>
+<div class="mx-auto max-w-3xl">
+    <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
-                <dl class="row">
-                    <dt class="col-sm-3">Email</dt>
-                    <dd class="col-sm-9">{{ $student->email }}</dd>
+        <h1 class="mb-6 text-2xl font-bold text-gray-800">
+            {{ $student->name }}
+        </h1>
 
-                    <dt class="col-sm-3">Phone</dt>
-                    <dd class="col-sm-9">{{ $student->phone }}</dd>
+        <dl class="divide-y divide-gray-200">
 
-                    <dt class="col-sm-3">Address</dt>
-                    <dd class="col-sm-9">{{ $student->address ?? 'N/A' }}</dd>
-
-                    <dt class="col-sm-3">Date of birth</dt>
-                    <dd class="col-sm-9">
-                        {{ $student->date_of_birth?->format('d M Y') ?? 'N/A' }}
-                    </dd>
-
-                    <dt class="col-sm-3">Created</dt>
-                    <dd class="col-sm-9">{{ $student->created_at }}</dd>
-
-                    <dt class="col-sm-3">Updated</dt>
-                    <dd class="col-sm-9">{{ $student->updated_at }}</dd>
-                </dl>
-
-                <a href="{{ route('students.edit', $student) }}" class="btn btn-warning">
-                    Edit
-                </a>
-
-                <a href="{{ route('students.index') }}" class="btn btn-secondary">
-                    Back
-                </a>
+            <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3">
+                <dt class="font-semibold text-gray-600">Email</dt>
+                <dd class="text-gray-800 sm:col-span-2">{{ $student->email }}</dd>
             </div>
+
+            <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3">
+                <dt class="font-semibold text-gray-600">Phone</dt>
+                <dd class="text-gray-800 sm:col-span-2">{{ $student->phone }}</dd>
+            </div>
+
+            <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3">
+                <dt class="font-semibold text-gray-600">Address</dt>
+                <dd class="text-gray-800 sm:col-span-2">{{ $student->address ?? 'N/A' }}</dd>
+            </div>
+
+            <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3">
+                <dt class="font-semibold text-gray-600">Date of birth</dt>
+                <dd class="text-gray-800 sm:col-span-2">
+                    {{ $student->date_of_birth?->format('d M Y') ?? 'N/A' }}
+                </dd>
+            </div>
+
+            <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3">
+                <dt class="font-semibold text-gray-600">Created</dt>
+                <dd class="text-gray-800 sm:col-span-2">{{ $student->created_at }}</dd>
+            </div>
+
+            <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3">
+                <dt class="font-semibold text-gray-600">Updated</dt>
+                <dd class="text-gray-800 sm:col-span-2">{{ $student->updated_at }}</dd>
+            </div>
+
+        </dl>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+            <a href="{{ route('students.edit', $student) }}"
+               class="rounded-lg bg-yellow-500 px-5 py-2.5 font-medium text-white hover:bg-yellow-600">
+                Edit
+            </a>
+
+            <a href="{{ route('students.index') }}"
+               class="rounded-lg bg-gray-200 px-5 py-2.5 font-medium text-gray-700 hover:bg-gray-300">
+                Back
+            </a>
         </div>
+
     </div>
 </div>
 @endsection
